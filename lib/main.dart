@@ -32,10 +32,7 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  final List<Widget> _pages = [
-    const ListPertemuanPage(),
-    const ProfilePage(),
-  ];
+  final List<Widget> _pages = [const ListPertemuanPage(), const ProfilePage()];
 
   @override
   Widget build(BuildContext context) {
@@ -73,31 +70,38 @@ class _MainScreenState extends State<MainScreen> {
 final List<Map<String, String>> materiMingguan = [
   {
     "topik": "Pengenalan Android",
-    "deskripsi": "Membahas sejarah Android, arsitektur dasar, dan Building Blocks pada sistem operasi Android."
+    "deskripsi":
+        "Membahas sejarah Android, arsitektur dasar, dan Building Blocks pada sistem operasi Android.",
   },
   {
     "topik": "User Interface (UI) & Widget",
-    "deskripsi": "Pengenalan kategori widget (Input, Display, Navigation) dan penggunaan Button pada Flutter."
+    "deskripsi":
+        "Pengenalan kategori widget (Input, Display, Navigation) dan penggunaan Button pada Flutter.",
   },
   {
     "topik": "Scaffold & Navigator",
-    "deskripsi": "Menggunakan Scaffold sebagai kerangka halaman (AppBar, Body, FAB) dan Navigator untuk pindah halaman."
+    "deskripsi":
+        "Menggunakan Scaffold sebagai kerangka halaman (AppBar, Body, FAB) dan Navigator untuk pindah halaman.",
   },
   {
     "topik": "Toast & Alert Dialog",
-    "deskripsi": "Menampilkan notifikasi popup menggunakan Alert Dialog dan Toast (SnackBar) untuk umpan balik ke pengguna."
+    "deskripsi":
+        "Menampilkan notifikasi popup menggunakan Alert Dialog dan Toast (SnackBar) untuk umpan balik ke pengguna.",
   },
   {
     "topik": "ListView",
-    "deskripsi": "Mengimplementasikan ListView.builder dan ListView.separated untuk menampilkan data yang bisa di-scroll."
+    "deskripsi":
+        "Mengimplementasikan ListView.builder dan ListView.separated untuk menampilkan data yang bisa di-scroll.",
   },
   {
     "topik": "CheckBox",
-    "deskripsi": "Menggunakan CheckBox dasar dan CheckboxListTile untuk memilih opsi boolean (True/False)."
+    "deskripsi":
+        "Menggunakan CheckBox dasar dan CheckboxListTile untuk memilih opsi boolean (True/False).",
   },
   {
     "topik": "Radio Button",
-    "deskripsi": "Menerapkan RadioButton dan RadioListTile untuk memilih satu dari beberapa opsi yang tersedia."
+    "deskripsi":
+        "Menerapkan RadioButton dan RadioListTile untuk memilih satu dari beberapa opsi yang tersedia.",
   },
 ];
 
@@ -112,7 +116,9 @@ class ListPertemuanPage extends StatelessWidget {
       itemBuilder: (context, index) {
         return Card(
           elevation: 2,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: ListTile(
             contentPadding: const EdgeInsets.all(12),
@@ -121,7 +127,11 @@ class ListPertemuanPage extends StatelessWidget {
               radius: 25,
               child: Text(
                 '${index + 1}',
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
               ),
             ),
             title: Text(
@@ -135,7 +145,11 @@ class ListPertemuanPage extends StatelessWidget {
                 style: TextStyle(color: Colors.grey[700]),
               ),
             ),
-            trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+            trailing: const Icon(
+              Icons.arrow_forward_ios,
+              size: 16,
+              color: Colors.grey,
+            ),
             onTap: () {
               Navigator.push(
                 context,
@@ -169,14 +183,22 @@ class DetailPertemuanPage extends StatelessWidget {
 
   Widget getOutputWidget(int index) {
     switch (index) {
-      case 1: return const OutputPertemuan1();
-      case 2: return const OutputPertemuan2();
-      case 3: return const OutputPertemuan3();
-      case 4: return const OutputPertemuan4();
-      case 5: return const OutputPertemuan5();
-      case 6: return const OutputPertemuan6();
-      case 7: return const OutputPertemuan7();
-      default: return const Text("Output belum tersedia");
+      case 1:
+        return const OutputPertemuan1();
+      case 2:
+        return const OutputPertemuan2();
+      case 3:
+        return const OutputPertemuan3();
+      case 4:
+        return const OutputPertemuan4();
+      case 5:
+        return const OutputPertemuan5();
+      case 6:
+        return const OutputPertemuan6();
+      case 7:
+        return const OutputPertemuan7();
+      default:
+        return const Text("Output belum tersedia");
     }
   }
 
@@ -194,13 +216,14 @@ class DetailPertemuanPage extends StatelessWidget {
           children: [
             Text(
               topik,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.blueAccent),
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.blueAccent,
+              ),
             ),
             const SizedBox(height: 10),
-            Text(
-              deskripsi,
-              style: const TextStyle(fontSize: 16, height: 1.5),
-            ),
+            Text(deskripsi, style: const TextStyle(fontSize: 16, height: 1.5)),
             const SizedBox(height: 20),
             const Divider(thickness: 2),
             const SizedBox(height: 10),
@@ -209,7 +232,7 @@ class DetailPertemuanPage extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            
+
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
@@ -218,7 +241,10 @@ class DetailPertemuanPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.grey.shade300),
                 boxShadow: [
-                  BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 10,
+                  ),
                 ],
               ),
               child: getOutputWidget(pertemuanKe),
@@ -295,7 +321,10 @@ class OutputPertemuan3 extends StatelessWidget {
             ),
           );
         },
-        child: const Text("Test Navigator.push()", style: TextStyle(color: Colors.white)),
+        child: const Text(
+          "Test Navigator.push()",
+          style: TextStyle(color: Colors.white),
+        ),
       ),
     );
   }
@@ -329,19 +358,22 @@ class OutputPertemuan4 extends StatelessWidget {
                   TextButton(
                     onPressed: () => Navigator.pop(context),
                     child: const Text("TUTUP"),
-                  )
+                  ),
                 ],
               ),
             );
           },
-          child: const Text("Munculkan Alert", style: TextStyle(color: Colors.white)),
+          child: const Text(
+            "Munculkan Alert",
+            style: TextStyle(color: Colors.white),
+          ),
         ),
       ],
     );
   }
 }
 
-// Pertemuan 5: ListView 
+// Pertemuan 5: ListView
 class OutputPertemuan5 extends StatelessWidget {
   const OutputPertemuan5({Key? key}) : super(key: key);
   @override
@@ -369,6 +401,7 @@ class OutputPertemuan6 extends StatefulWidget {
   @override
   State<OutputPertemuan6> createState() => _OutputPertemuan6State();
 }
+
 class _OutputPertemuan6State extends State<OutputPertemuan6> {
   bool isHadir = false;
   @override
@@ -393,6 +426,7 @@ class OutputPertemuan7 extends StatefulWidget {
   @override
   State<OutputPertemuan7> createState() => _OutputPertemuan7State();
 }
+
 class _OutputPertemuan7State extends State<OutputPertemuan7> {
   String? jenisKelamin;
   @override
@@ -400,7 +434,10 @@ class _OutputPertemuan7State extends State<OutputPertemuan7> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text("Pilih Jenis Kelamin:", style: TextStyle(fontWeight: FontWeight.bold)),
+        const Text(
+          "Pilih Jenis Kelamin:",
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         RadioListTile<String>(
           title: const Text("Laki-laki"),
           value: "L",
@@ -413,7 +450,10 @@ class _OutputPertemuan7State extends State<OutputPertemuan7> {
           groupValue: jenisKelamin,
           onChanged: (val) => setState(() => jenisKelamin = val),
         ),
-        Text("Pilihan saat ini: ${jenisKelamin ?? 'Belum memilih'}", style: const TextStyle(color: Colors.blueAccent)),
+        Text(
+          "Pilihan saat ini: ${jenisKelamin ?? 'Belum memilih'}",
+          style: const TextStyle(color: Colors.blueAccent),
+        ),
       ],
     );
   }
@@ -447,13 +487,17 @@ class ProfilePage extends StatelessWidget {
               ),
               child: const CircleAvatar(
                 radius: 70,
-                backgroundImage: AssetImage('assets/logo.jpg'), // Pastikan file logo.jpg ada di folder assets
+                backgroundImage: AssetImage(
+                  'assets/jal.jpeg',
+                ), // Pastikan file logo.jpg ada di folder assets
               ),
             ),
             const SizedBox(height: 24),
             Card(
               elevation: 4,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15),
+              ),
               margin: const EdgeInsets.symmetric(horizontal: 24),
               child: Padding(
                 padding: const EdgeInsets.all(20.0),
@@ -471,14 +515,34 @@ class ProfilePage extends StatelessWidget {
                     Divider(height: 30, thickness: 1),
                     ListTile(
                       leading: Icon(Icons.badge, color: Colors.teal),
-                      title: Text('NIM', style: TextStyle(fontSize: 14, color: Colors.grey)),
-                      subtitle: Text('241011700687', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black)),
+                      title: Text(
+                        'NIM',
+                        style: TextStyle(fontSize: 14, color: Colors.grey),
+                      ),
+                      subtitle: Text(
+                        '241011700687',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ),
                       contentPadding: EdgeInsets.zero,
                     ),
                     ListTile(
                       leading: Icon(Icons.school, color: Colors.blueAccent),
-                      title: Text('Program Studi', style: TextStyle(fontSize: 14, color: Colors.grey)),
-                      subtitle: Text('Sistem Informasi', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black)),
+                      title: Text(
+                        'Program Studi',
+                        style: TextStyle(fontSize: 14, color: Colors.grey),
+                      ),
+                      subtitle: Text(
+                        'Sistem Informasi',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ),
                       contentPadding: EdgeInsets.zero,
                     ),
                   ],
